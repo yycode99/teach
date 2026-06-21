@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web3 核心术语速查表</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <style>
+    .term { margin-bottom: 1.75rem; }
+    .term dt { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .term dd { color: var(--text); margin-left: 0; }
+    .term .avoid { font-size: 0.88rem; color: var(--muted); margin-top: 0.35rem; }
+    .term .avoid em { font-style: normal; color: var(--wrong); }
+    dl { margin: 0; }
+  </style>
+</head>
+<body>
+<article>
+  <p class="meta">Reference · 可打印速查</p>
+  <h1>Web3 核心术语速查表</h1>
+  <p class="subtitle">本工作区的标准用语。课程内容均使用以下定义。</p>
+
+  <h2>基础概念</h2>
+  <dl>
+    <div class="term">
+      <dt>区块链（Blockchain）</dt>
+      <dd>按时间顺序链接的数据块链表，全网节点各自保存副本，通过共识保持一致。</dd>
+    </div>
+    <div class="term">
+      <dt>EVM（Ethereum Virtual Machine）</dt>
+      <dd>以太坊上执行智能合约的虚拟机。大部分主流链（Polygon、Base、Arbitrum）兼容 EVM。</dd>
+      <p class="avoid"><em>Avoid</em>：以太坊虚拟机（太长）、Eth 虚拟机</p>
+    </div>
+    <div class="term">
+      <dt>智能合约（Smart Contract）</dt>
+      <dd>部署在链上的程序，有地址和状态，通过交易调用。前端通过 ABI 与之交互。</dd>
+    </div>
+    <div class="term">
+      <dt>Gas</dt>
+      <dd>链上写操作消耗的计算费用，用原生代币（如 ETH）支付。读操作免费。</dd>
+    </div>
+  </dl>
+
+  <h2>身份与密钥</h2>
+  <dl>
+    <div class="term">
+      <dt>钱包（Wallet）</dt>
+      <dd>管理密钥对的软件。提供地址（公钥派生）和签名能力。前端通过钱包连接 API 交互，不接触私钥。</dd>
+    </div>
+    <div class="term">
+      <dt>地址（Address）</dt>
+      <dd>由公钥派生的链上标识符（如 <code>0x742d35...f44e</code>），类似账号，用于收发资产和标识合约。</dd>
+    </div>
+    <div class="term">
+      <dt>交易（Transaction / Tx）</dt>
+      <dd>改变链上状态的签名消息。包含 to、value、data、gas 等字段。需钱包签名后广播。</dd>
+    </div>
+  </dl>
+
+  <h2>前端开发</h2>
+  <dl>
+    <div class="term">
+      <dt>ABI（Application Binary Interface）</dt>
+      <dd>描述合约函数签名、参数类型和返回值的 JSON 文件。前端的「合约 API 文档」。</dd>
+    </div>
+    <div class="term">
+      <dt>RPC（Remote Procedure Call）</dt>
+      <dd>前端连接区块链节点的通信协议。通过 RPC 读取链上状态（余额、合约返回值等）。</dd>
+    </div>
+    <div class="term">
+      <dt>dApp（Decentralized Application）</dt>
+      <dd>前端 UI + 智能合约后端的去中心化应用。用户通过钱包交互，数据存于链上。</dd>
+    </div>
+    <div class="term">
+      <dt>wagmi</dt>
+      <dd>React hooks 库，封装钱包连接、合约读写、交易跟踪。求职必备。</dd>
+    </div>
+    <div class="term">
+      <dt>viem</dt>
+      <dd>wagmi 底层的 TypeScript 以太坊客户端。处理 RPC 调用、ABI 编码、交易构造。</dd>
+    </div>
+  </dl>
+
+  <h2>代币标准</h2>
+  <dl>
+    <div class="term">
+      <dt>ERC-20</dt>
+      <dd>同质化代币标准。核心函数：<code>balanceOf</code>、<code>transfer</code>、<code>approve</code>、<code>allowance</code>。</dd>
+    </div>
+    <div class="term">
+      <dt>ERC-721</dt>
+      <dd>非同质化代币（NFT）标准。每个 token 有唯一 ID。核心函数：<code>ownerOf</code>、<code>mint</code>、<code>tokenURI</code>。</dd>
+    </div>
+  </dl>
+
+  <nav class="nav-footer">
+    <a href="../lessons/0001-web3-stack-map-for-frontend-devs.html">← 第一课</a>
+  </nav>
+</article>
+</body>
+</html>
